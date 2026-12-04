@@ -18,11 +18,17 @@ const bookCoverSizes = [
 
 interface BookCardProps {
   book: Book;
+  isAdmin?: boolean;
   onDelete?: (bookId: string) => void;
   priority?: boolean;
 }
 
-export function BookCard({ book, onDelete, priority = false }: BookCardProps) {
+export function BookCard({
+  book,
+  isAdmin = false,
+  onDelete,
+  priority = false,
+}: BookCardProps) {
   const genres = book.genres ?? [];
   const genreName = genres[0] || "";
   const rating = book.rating ?? 0;
@@ -93,16 +99,16 @@ export function BookCard({ book, onDelete, priority = false }: BookCardProps) {
             Ver
           </Link>
         </Button>
-        <Button asChild size="sm" variant="outline">
-          <Link href={`/edit/${book.id}`}>
-            <Pencil className="h-4 w-4" />
-          </Link>
-        </Button>
-
-        <DeleteBookButton
-          bookId={book.id}
-          bookTitle={book.title}
-        />
+        {isAdmin && (
+          <>
+            <Button asChild size="sm" variant="outline">
+              <Link href={`/edit/${book.id}`}>
+                <Pencil className="h-4 w-4" />
+              </Link>
+            </Button>
+            <DeleteBookButton bookId={book.id} bookTitle={book.title} />
+          </>
+        )}
       </CardFooter>
     </Card>
   );

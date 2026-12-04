@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { filterBooks } from "@/data/library-filters";
 
 interface LibraryBooksProps {
+  isAdmin: boolean;
   searchParams?: {
     query?: string;
     genre?: string;
@@ -15,6 +16,7 @@ interface LibraryBooksProps {
 }
 
 export function LibraryBooks({
+  isAdmin,
   searchParams: pageSearchParams,
 }: LibraryBooksProps) {
   const { books, removeBook } = useLibrary();
@@ -47,6 +49,7 @@ export function LibraryBooks({
       </p>
       <BookGrid
         books={filteredBooks}
+        isAdmin={isAdmin}
         onDelete={(id) => removeBook(String(id))}
       />
     </div>
