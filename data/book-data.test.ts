@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getOptionalBookFields } from "./book-payload";
 import { calculateBookStats, getReadingProgress } from "./book-stats";
 import { filterBooks } from "./library-filters";
 import type { ApiBook, Book } from "./types";
@@ -31,6 +32,20 @@ const books: Book[] = [
     status: "QUERO_LER",
   },
 ];
+
+describe("getOptionalBookFields", () => {
+  it("sends null for cleared optional fields when editing a book", () => {
+    expect(
+      getOptionalBookFields({ year: " ", pages: "", synopsis: " \n " }, true)
+    ).toEqual({ year: null, pages: null, synopsis: null });
+  });
+
+  it("omits blank optional fields when creating a book", () => {
+    expect(
+      getOptionalBookFields({ year: "", pages: " ", synopsis: "" }, false)
+    ).toEqual({});
+  });
+});
 
 describe("calculateBookStats", () => {
   it("soma as paginas totais para livros lidos e a pagina atual para livros em leitura", () => {

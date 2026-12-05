@@ -7,7 +7,7 @@ import {
   refreshBooks as refreshBooksAction,
   updateBook as updateBookAction,
 } from "@/app/actions/books";
-import type { Book } from "@/data/types";
+import type { Book, BookMutationPayload } from "@/data/types";
 
 export function useBooksActions() {
   const { setBooks, removeBook } = useLibrary();
@@ -21,12 +21,12 @@ export function useBooksActions() {
     }
   }
 
-  async function createBook(data: Partial<Book>) {
+  async function createBook(data: BookMutationPayload) {
     await createBookAction(data);
     await refreshBooks();
   }
 
-  async function editBook(id: string | undefined, data: Partial<Book>) {
+  async function editBook(id: string | undefined, data: BookMutationPayload) {
     if (!id) return;
     await updateBookAction(id, data);
     await refreshBooks();

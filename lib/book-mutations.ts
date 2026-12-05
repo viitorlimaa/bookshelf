@@ -1,10 +1,11 @@
 import "server-only";
 import { revalidatePath, updateTag } from "next/cache";
-import type { Book } from "@/data/types";
+import type { BookMutationPayload } from "@/data/types";
 import { BOOKS_CACHE_TAG, bookCacheTag } from "@/lib/reads";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE!;
 const MUTATION_TIMEOUT_MS = 8_000;
+const CREATE_TIMEOUT_MS = 20_000;
 
 function getAdminApiKey(): string {
   const apiKey = process.env.ADMIN_API_KEY;
@@ -12,7 +13,7 @@ function getAdminApiKey(): string {
   return apiKey;
 }
 
-export async function createBook(data: Partial<Book>) {
+export async function createBook(data: BookMutationPayload) {
   const res = await fetch(`${BASE_URL}/books`, {
     method: "POST",
     headers: {
@@ -20,7 +21,7 @@ export async function createBook(data: Partial<Book>) {
       "x-api-key": getAdminApiKey(),
     },
     body: JSON.stringify(data),
-    signal: AbortSignal.timeout(MUTATION_TIMEOUT_MS),
+    signal: AbortSignal.timeout(CREATE_TIMEOUT_MS),
   });
 
   if (!res.ok) throw new Error("Erro ao criar livro");
@@ -28,7 +29,7 @@ export async function createBook(data: Partial<Book>) {
   return res.json();
 }
 
-export async function updateBook(id: string, data: Partial<Book>) {
+export async function updateBook(id: string, data: BookMutationPayload) {
   const res = await fetch(`${BASE_URL}/books/${id}`, {
     method: "PATCH",
     headers: {

@@ -29,7 +29,7 @@ export default async function BookDetailsPage(
   if (!bookFromDb) notFound();
 
   const book = normalizeBook(bookFromDb);
-  const cover = getBookCover(book.title, book.cover);
+  const cover = getBookCover(book.cover);
   const isAdmin = await isAdminAuthenticated();
 
   const genreNames = book.genres ?? [];

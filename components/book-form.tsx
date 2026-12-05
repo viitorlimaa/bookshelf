@@ -2,7 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { READING_STATUS, type Book, type ReadingStatus } from "@/data/types";
+import {
+  READING_STATUS,
+  type Book,
+  type BookMutationPayload,
+  type ReadingStatus,
+} from "@/data/types";
+import { getOptionalBookFields } from "@/data/book-payload";
 import { BookCover } from "@/components/book-cover";
 import { useBooksActions } from "@/components/book-actions";
 import { Label } from "@/components/ui/label";
@@ -154,24 +160,15 @@ export function BookForm({ book, genresFromDb }: Props) {
       }
 
       const cover = formData.cover?.trim();
-      const year = formData.year.trim()
-        ? parseInt(formData.year, 10)
-        : undefined;
-      const pages = formData.pages.trim()
-        ? parseInt(formData.pages, 10)
-        : undefined;
-      const synopsis = formData.synopsis?.trim();
-      const payload: Partial<Book> = {
+      const payload: BookMutationPayload = {
         title: formData.title.trim(),
         author: formData.author.trim(),
         currentPage: parseInt(formData.currentPage || "0", 10) || 0,
         status: formData.status as ReadingStatus,
         isbn: formData.isbn?.trim() || undefined,
-        ...(year !== undefined ? { year } : {}),
-        ...(pages !== undefined ? { pages } : {}),
+        ...getOptionalBookFields(formData, Boolean(book)),
         ...(cover ? { cover } : {}),
         rating: Number(formData.rating) || 0,
-        ...(synopsis ? { synopsis } : {}),
         notes: formData.notes?.trim() || undefined,
         genreIds: [selectedGenre.id],
       };
@@ -198,7 +195,10 @@ export function BookForm({ book, genresFromDb }: Props) {
         err instanceof Error ? err.message : "Erro ao salvar o livro.";
       toast({
         title: "Erro",
-        description: message,
+        description:
+          !book && err instanceof Error && err.name === "TimeoutError"
+            ? "O livro pode ter sido criado; confira a biblioteca antes de tentar de novo."
+            : message,
         variant: "error",
       });
     } finally {
@@ -229,7 +229,7 @@ export function BookForm({ book, genresFromDb }: Props) {
     }
   }, [book]);
 
-  const coverPreview = getBookCover(formData.title, formData.cover);
+  const coverPreview = getBookCover(formData.cover);
 
   return (
     <form

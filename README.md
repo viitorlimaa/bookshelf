@@ -78,6 +78,17 @@ Acesse `http://localhost:3000`. Substitua os valores de exemplo no `.env.local` 
 
 Os testes cobrem regras puras de estatísticas, progresso, normalização de dados e filtros combináveis. A CI de pull requests valida typecheck, testes, lint e build em Node.js 20, bloqueando alterações que falhem em qualquer etapa.
 
+## Desempenho
+
+Medições da produção em 05/12/2026 com Lighthouse 12.8.2 em modo mobile:
+
+| Página | Performance | FCP | LCP | Speed Index | TBT | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home (`/`) | 95 | 0,9 s | 2,6 s | 2,3 s | 140 ms | 0 |
+| Biblioteca (`/library`) | 84 | 1,6 s | 3,0 s | 5,8 s | 240 ms | 0 |
+
+O primeiro acesso pode demorar enquanto a API gratuita no Render acorda.
+
 ## Decisões técnicas
 
 - **Data Cache com tags — menos chamadas à API — trade-off:** dados podem esperar até 60 s, apesar da invalidação imediata após mutações.
