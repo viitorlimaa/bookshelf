@@ -19,7 +19,7 @@ O BookShelf centraliza o cadastro e o acompanhamento de livros em um painel simp
 
 | Frontend | Qualidade | Infraestrutura |
 | --- | --- | --- |
-| Next.js 14 (App Router), TypeScript, Tailwind CSS 4, shadcn/Radix | Vitest, ESLint, TypeScript | Vercel |
+| Next.js 16 (App Router), TypeScript, Tailwind CSS 4, shadcn/Radix | Vitest, ESLint, TypeScript | Vercel |
 
 ## Arquitetura
 
