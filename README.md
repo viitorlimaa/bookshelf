@@ -106,4 +106,4 @@ O primeiro acesso pode demorar enquanto a API gratuita no Render acorda.
 
 ## Licença
 
-Este repositório não declara uma licença no momento.
+Este projeto está licenciado sob a licença MIT. Consulte o arquivo [LICENSE](./LICENSE).
