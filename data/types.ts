@@ -30,6 +30,15 @@ export interface Book {
   updatedAt?: string;
 }
 
+export type BookMutationPayload = Omit<
+  Partial<Book>,
+  "year" | "pages" | "synopsis"
+> & {
+  year?: number | null;
+  pages?: number | null;
+  synopsis?: string | null;
+};
+
 export interface ApiBook
   extends Omit<Book, "id" | "genres" | "year" | "rating" | "status"> {
   id: string | number;

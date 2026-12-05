@@ -1,6 +1,6 @@
 "use server";
 
-import type { Book } from "@/data/types";
+import type { Book, BookMutationPayload } from "@/data/types";
 import { requireAdminSession } from "@/lib/admin-auth";
 import { getBooks } from "@/lib/reads";
 import { normalizeBook } from "@/data/utils";
@@ -15,12 +15,12 @@ export async function refreshBooks() {
   return books.map(normalizeBook);
 }
 
-export async function createBook(data: Partial<Book>) {
+export async function createBook(data: BookMutationPayload) {
   await requireAdminSession();
   return createBookRequest(data);
 }
 
-export async function updateBook(id: string, data: Partial<Book>) {
+export async function updateBook(id: string, data: BookMutationPayload) {
   await requireAdminSession();
   return updateBookRequest(id, data);
 }
