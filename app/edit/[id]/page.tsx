@@ -10,10 +10,11 @@ import { normalizeBook } from "@/data/utils";
 export const dynamic = "force-dynamic";
 
 interface EditBookPageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
-export default async function EditBookPage({ params }: EditBookPageProps) {
+export default async function EditBookPage(props: EditBookPageProps) {
+  const params = await props.params;
   const id = Number(params.id);
   if (!Number.isInteger(id) || id <= 0) notFound();
 

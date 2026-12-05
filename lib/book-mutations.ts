@@ -1,5 +1,5 @@
 import "server-only";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import type { Book } from "@/data/types";
 import { BOOKS_CACHE_TAG, bookCacheTag } from "@/lib/reads";
 
@@ -66,8 +66,8 @@ export async function deleteBook(id: string) {
 }
 
 function revalidateBooks(id?: string) {
-  revalidateTag(BOOKS_CACHE_TAG);
-  if (id) revalidateTag(bookCacheTag(id));
+  updateTag(BOOKS_CACHE_TAG);
+  if (id) updateTag(bookCacheTag(id));
 
   revalidatePath("/");
   revalidatePath("/library");

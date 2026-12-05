@@ -15,11 +15,12 @@ import { isAdminAuthenticated } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
-export default async function BookDetailsPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function BookDetailsPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const id = Number(params.id);
   if (!Number.isInteger(id) || id <= 0) notFound();
 
