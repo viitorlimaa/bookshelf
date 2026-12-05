@@ -229,7 +229,7 @@ export function BookForm({ book, genresFromDb }: Props) {
     }
   }, [book]);
 
-  const coverPreview = getBookCover(formData.title, formData.cover);
+  const coverPreview = getBookCover(formData.cover);
 
   return (
     <form

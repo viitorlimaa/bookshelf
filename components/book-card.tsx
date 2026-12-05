@@ -32,7 +32,7 @@ export function BookCard({
   const genres = book.genres ?? [];
   const genreName = genres[0] || "";
   const rating = book.rating ?? 0;
-  const cover = getBookCover(book.title, book.cover);
+  const cover = getBookCover(book.cover);
   const status = book.status || "QUERO_LER";
 
   return (

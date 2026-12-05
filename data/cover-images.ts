@@ -4,25 +4,8 @@ const OPTIMIZABLE_COVER_HOSTS = new Set([
   "m.media-amazon.com",
 ]);
 
-const LOCAL_COVERS: Array<{ matches: string[]; src: string }> = [
-  { matches: ["cem anos de solidao"], src: "/cem-anos-de-solid-o-book-cover.jpg" },
-  { matches: ["grande sertao"], src: "/grande-sert-o-veredas-book-cover.jpg" },
-];
-
-function normalizeTitle(title: string): string {
-  return title
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-}
-
-export function getBookCover(title: string, fallback?: string): string {
-  const normalizedTitle = normalizeTitle(title);
-  const localCover = LOCAL_COVERS.find(({ matches }) =>
-    matches.some((match) => normalizedTitle.includes(match))
-  );
-
-  return localCover?.src ?? (fallback?.trim() || "/placeholder.svg");
+export function getBookCover(source?: string): string {
+  return source?.trim() || "/placeholder.svg";
 }
 
 export function shouldOptimizeCover(source: string): boolean {
