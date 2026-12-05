@@ -19,7 +19,7 @@ O BookShelf centraliza o cadastro e o acompanhamento de livros em um painel simp
 
 | Frontend | Qualidade | Infraestrutura |
 | --- | --- | --- |
-| Next.js 14 (App Router), TypeScript, Tailwind CSS 4, shadcn/Radix | Vitest, ESLint, TypeScript | Vercel |
+| Next.js 16 (App Router), TypeScript, Tailwind CSS 4, shadcn/Radix | Vitest, ESLint, TypeScript | Vercel |
 
 ## Arquitetura
 
@@ -32,6 +32,7 @@ flowchart LR
 
 - Server Components lêem da API com cache de 60 s e tags por coleção ou livro.
 - Server Actions criam, editam e excluem registros e invalidam o cache afetado.
+- Leituras são públicas; login administrativo e chave de API protegem as escritas.
 - Leituras têm timeout de 8 s e um error boundary informa quando o servidor está acordando.
 - O backend gratuito no Render pode dormir; o workflow de keep-alive consulta `/health`.
 - Biblioteca carregada no servidor; filtros são aplicados no cliente e preservados na URL.
@@ -50,11 +51,17 @@ npm run dev
 
 No PowerShell: `Copy-Item .env.example .env.local`.
 
-| Variável | Obrigatória | Valor |
+| Variável | Obrigatória | Finalidade |
 | --- | --- | --- |
-| `NEXT_PUBLIC_API_BASE` | Sim | `http://localhost:3001` ou a URL pública da API |
+| `NEXT_PUBLIC_API_BASE` | Sim | URL pública da API, por exemplo `http://localhost:3001` |
+| `ADMIN_API_KEY` | Sim | Chave compartilhada com o backend para autorizar escritas; somente no servidor |
+| `ADMIN_PASSWORD` | Sim | Senha de login administrativo; somente no servidor |
+| `SESSION_SECRET` | Sim | Segredo aleatório de pelo menos 32 caracteres para assinar a sessão; somente no servidor |
 
-Acesse `http://localhost:3000`.
+No Vercel, configure `ADMIN_API_KEY`, `ADMIN_PASSWORD` e `SESSION_SECRET` em **Project Settings → Environment Variables**. Configure o mesmo `ADMIN_API_KEY` no Render. Não use prefixo `NEXT_PUBLIC_` nesses segredos e nunca os coloque no repositório.
+A senha administrativa não é publicada no repositório; forneça-a ao avaliador somente se solicitada.
+
+Acesse `http://localhost:3000`. Substitua os valores de exemplo no `.env.local` por segredos locais próprios antes de testar as escritas.
 
 ## Scripts
 
@@ -81,8 +88,8 @@ Os testes cobrem regras puras de estatísticas, progresso, normalização de dad
 ## Limitações conhecidas
 
 - O primeiro acesso à API pode demorar quando o serviço gratuito está acordando.
-- Não há autenticação de usuário neste frontend.
-- A coleção pública aceita operações de escrita sem login; o backend é responsável pela API.
+- As leituras são públicas; as escritas exigem a senha administrativa e a chave de API compartilhada com o backend.
+- Há um único login administrativo, sem cadastro de usuários, recuperação de senha ou múltiplos papéis.
 - Não há paginação: a biblioteca atual carrega toda a coleção.
 - O serviço gratuito não garante disponibilidade contínua nem baixa latência.
 

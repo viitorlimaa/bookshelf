@@ -6,6 +6,7 @@ import { LibraryBooks } from "@/components/library-books";
 import { getBooks, getGenres } from "@/lib/reads";
 import { BookGridSkeleton } from "@/components/book-grid-skeleton";
 import { normalizeBook } from "@/data/utils";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -41,11 +42,12 @@ export default async function LibraryPage() {
 async function LibraryContent() {
   const books = await getBooks();
   const normalized = books.map(normalizeBook);
+  const isAdmin = await isAdminAuthenticated();
 
   return (
     <LibraryProvider initialBooks={normalized}>
       <div className="w-full max-w-6xl mx-auto">
-        <LibraryBooks />
+        <LibraryBooks isAdmin={isAdmin} />
       </div>
     </LibraryProvider>
   );

@@ -1,6 +1,7 @@
 "use server";
 
 import type { Book } from "@/data/types";
+import { requireAdminSession } from "@/lib/admin-auth";
 import { getBooks } from "@/lib/reads";
 import { normalizeBook } from "@/data/utils";
 import {
@@ -15,13 +16,16 @@ export async function refreshBooks() {
 }
 
 export async function createBook(data: Partial<Book>) {
+  await requireAdminSession();
   return createBookRequest(data);
 }
 
 export async function updateBook(id: string, data: Partial<Book>) {
+  await requireAdminSession();
   return updateBookRequest(id, data);
 }
 
 export async function deleteBook(id: string) {
+  await requireAdminSession();
   return deleteBookRequest(id);
 }

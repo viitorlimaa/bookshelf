@@ -11,10 +11,13 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { DashboardData } from "@/components/dashboard-data";
 import { DashboardSkeleton } from "@/components/dashboard-skeleton";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const isAdmin = await isAdminAuthenticated();
+
   return (
     <div className="min-h-screen bg-background text-foreground py-10 px-4 sm:px-6 lg:px-10 space-y-10 transition-colors">
       <div className="space-y-2 max-w-4xl mx-auto text-center">
@@ -43,15 +46,17 @@ export default function DashboardPage() {
               <BookOpen className="mr-2 h-4 w-4" /> Ver Biblioteca Completa
             </Link>
           </Button>
-          <Button
-            asChild
-            className="justify-start rounded-xl shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors"
-            variant="outline"
-          >
-            <Link href="/add">
-              <BookMarked className="mr-2 h-4 w-4" /> Adicionar Novo Livro
-            </Link>
-          </Button>
+          {isAdmin && (
+            <Button
+              asChild
+              className="justify-start rounded-xl shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors"
+              variant="outline"
+            >
+              <Link href="/add">
+                <BookMarked className="mr-2 h-4 w-4" /> Adicionar Novo Livro
+              </Link>
+            </Button>
+          )}
         </CardContent>
       </Card>
 

@@ -11,14 +11,16 @@ import { getReadingProgress } from "@/data/book-stats";
 import { getBookCover } from "@/data/cover-images";
 import { getBook } from "@/lib/reads";
 import { normalizeBook } from "@/data/utils";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
-export default async function BookDetailsPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function BookDetailsPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const id = Number(params.id);
   if (!Number.isInteger(id) || id <= 0) notFound();
 
@@ -28,6 +30,7 @@ export default async function BookDetailsPage({
 
   const book = normalizeBook(bookFromDb);
   const cover = getBookCover(book.title, book.cover);
+  const isAdmin = await isAdminAuthenticated();
 
   const genreNames = book.genres ?? [];
 
@@ -71,18 +74,20 @@ export default async function BookDetailsPage({
             </p>
           </div>
 
-          <div className="flex justify-center sm:justify-end gap-2 mt-2 sm:mt-0">
-            <Button asChild variant="outline">
-              <Link href={`/edit/${book.id}`}>
-                <Pencil className="mr-2 h-4 w-4" /> Editar
-              </Link>
-            </Button>
-            <DeleteBookButton
-              bookId={book.id}
-              bookTitle={book.title}
-              redirectToLibrary
-            />
-          </div>
+          {isAdmin && (
+            <div className="flex justify-center sm:justify-end gap-2 mt-2 sm:mt-0">
+              <Button asChild variant="outline">
+                <Link href={`/edit/${book.id}`}>
+                  <Pencil className="mr-2 h-4 w-4" /> Editar
+                </Link>
+              </Button>
+              <DeleteBookButton
+                bookId={book.id}
+                bookTitle={book.title}
+                redirectToLibrary
+              />
+            </div>
+          )}
         </div>
 
         {/* Grid */}

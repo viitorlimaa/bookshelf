@@ -6,10 +6,11 @@ import { BookCard } from "@/components/book-card";
 
 interface BookGridProps {
   books: Book[];
+  isAdmin?: boolean;
   onDelete?: (bookId: string) => void;
 }
 
-export function BookGrid({ books, onDelete }: BookGridProps) {
+export function BookGrid({ books, isAdmin = false, onDelete }: BookGridProps) {
   if (books.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center">
@@ -33,7 +34,7 @@ export function BookGrid({ books, onDelete }: BookGridProps) {
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
           >
-            <BookCard book={book} onDelete={onDelete} />
+            <BookCard book={book} isAdmin={isAdmin} onDelete={onDelete} />
           </motion.div>
         ))}
       </AnimatePresence>
